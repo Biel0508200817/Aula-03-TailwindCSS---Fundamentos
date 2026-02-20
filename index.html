@@ -1,86 +1,66 @@
-<!doctype html>
-<html>
-
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <title>Aula 03 - Tailwind CSS - Mobile First</title>
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
     <script>
         tailwind.config = {
-            darkMoode: 'class',
+            darkMode: 'media', // Use 'class' se quiser alternar com um botão, ou 'media' para seguir o sistema operacional
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
         }
     </script>
+
+    <title>Formulário de Login - Tailwind</title>
 </head>
 
-<body class="bg-slate-50 dark:bg-slate-900 transition-colors 
-  duration-300 min-h-screen flex flex-col items-center p-6">
+<body class="bg-[url('https://source.unsplash.com/1920x1080/?mountain')] bg-cover bg-center bg-no-repeat min-h-screen flex justify-center items-center p-4 antialiased">
+    
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm dark:bg-black/60 z-0"></div>
 
-    <!-- Botão alterna tema -->
-    <div class="w-full max-w-md flex justify-end mb-8">
-        <button id="toggle" class="p-2 bg-slate-200 dark:bg-state-700
-    rounded-full text-sm font-medium text-slate-800
-    dark:text-slate-100">
-            🌙 / ☀️ Alterna Tema
-        </button>
-    </div>
-    <!-- Botão alterna tema -->
+    <main class="relative z-10 w-full max-w-md">
+        <form class="bg-white dark:bg-gray-800 flex flex-col items-center p-8 sm:p-10 rounded-2xl shadow-2xl transition-colors duration-300">
+            
+            <h1 class="text-3xl font-bold text-gray-800 dark:text-white mb-1">Bem-vindo(a)</h1>
+            <h2 class="text-sm font-normal text-gray-500 dark:text-gray-400 mb-8">Insira seus dados de acesso</h2>
 
-    <!-- Titulo da Página -->
-    <header class="text-center mb10">
-        <h1 class="text-3xl font-bold text-slate-800 dark:text-white
-    md:text-4x1">
-            Fundamentos Tailwind CSS
-        </h1>
-        <p class="text-slate-600 dark:text-slate-400 mt-2">
-            Exemplo de Aula: Mobile First e Dark Mode
-        </p>
-        <header>
-            <!-- Titulo da Página -->
-
-
-            <!-- Tela de Login -->
-            <main class="bg-white dark:bg-slate-800 p-8 rounded-xl shadow-lg
-            w-full md:w-96 md:mx-auto border border-slate-200 dark:border-slate
-            dark:border-slate-700">
-                <h2 class="text-2xl font-semibold text-slate-800 dark:text-white
-                mb-6 text-center">Login</h2>
-                <div class="flex flex-col gap-4">
+            <div class="w-full flex flex-col gap-4">
+                
+                <div class="flex flex-col relative">
+                    <label class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1" for="email">E-mail</label>
                     
-                    <!-- Email -->
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700">E-mail</label>
-                        <input type="email" placeholder="seu@email.com" class="
-                        w-full border border-slate-300 dark:border-slate-600
-                        rounded-lg p-2 bg-transparent dark:text-white
-                        focus:ring-2 focus:ring-red-500 outline-none">
-                    </div>
-                    <!-- Email -->
-
-                    <!-- Senha -->
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700
-                        dark:text-slate-300 mb-l">Senha</label>
-                        <input type="password" placeholder="*********" class="
-                        w-full border border-slate-300 dark:border-slate-600
-                        rounded-lg p-2 bg-transparent dark:text-white
-                        focus:ring-2 focus:ring-red-500 outline-none">
-                    </div>
-                    <!-- Senha -->
-
-                    <button class="mt-2 p-3 rounded-lg font-bold transition-all
-                    bg-transparent text-red-600 border border-red-600
-                    md:bg-red-600 md:text-white md:border-transparent
-                    md:hover:bg-red-700">
-                        Entrar
-                    </button>
+                    <i class="bx bxs-user absolute left-3 top-[34px] text-gray-400 text-lg"></i>
+                    
+                    <input class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-transparent text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" 
+                           type="email" id="email" placeholder="Seu email:" autocomplete="off">
                 </div>
-            </main>
-            <!-- Tela de Login -->
 
+                <div class="flex flex-col relative">
+                    <label class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-1" for="password">Senha</label>
+                    <i class="bx bxs-key absolute left-3 top-[34px] text-gray-400 text-lg"></i>
+                    <input class="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-transparent text-gray-800 dark:text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" 
+                           type="password" id="password" placeholder="Sua senha:">
+                </div>
 
+                <a class="text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium cursor-pointer transition-colors self-start mt-1">
+                    Esqueceu a senha?
+                </a>
 
+                <input class="w-full mt-4 py-3 rounded-md font-semibold text-white bg-gradient-to-br from-[#2676EF] to-[#40A9F4] hover:from-blue-600 hover:to-blue-500 cursor-pointer shadow-lg hover:shadow-xl transition-all" 
+                       type="submit" value="Login">
+            </div>
+        </form>
+    </main>
 
 </body>
-
 </html>
